@@ -1,0 +1,851 @@
+:root {
+  --primary-green: #2d5a27;
+  --secondary-green: #4a7c59;
+  --accent-green: #7fb069;
+  --light-green: #e8f5e8;
+  --warning-orange: #ff8c42;
+  --danger-red: #dc3545;
+  --success-green: #28a745;
+}
+
+body {
+  background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.header-section {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+  color: white;
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.header-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: white;
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  opacity: 0.95;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Header info cards - Weather & AI-Powered */
+.header-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.header-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  min-width: 200px;
+  flex: 1;
+  max-width: 280px;
+}
+
+.header-info-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-info-icon i {
+  font-size: 1.25rem;
+  color: white;
+}
+
+.header-info-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-info-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem 0;
+  color: white;
+}
+
+.header-info-desc {
+  font-size: 0.8rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Weather widget specifics */
+.weather-select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.weather-select:focus {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 2px rgba(127, 176, 105, 0.3);
+}
+
+.weather-status, .weather-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.weather-status {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.weather-error {
+  color: #ffb3b3;
+}
+
+.weather-data {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.weather-temp {
+  font-weight: 600;
+  color: white;
+}
+
+.weather-humidity {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+}
+
+/* Upload Section Card */
+.upload-section-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(45, 90, 39, 0.08);
+  border: 1px solid rgba(45, 90, 39, 0.12);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.upload-section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.upload-section-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-section-icon i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.upload-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin: 0 0 0.2rem 0;
+}
+
+.upload-section-subtitle {
+  font-size: 0.9rem;
+  color: #6b7a6b;
+  margin: 0;
+}
+
+/* Upload Area */
+.upload-area {
+  border: 2px dashed #c5d9c5;
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: center;
+  background: #f8fcf8;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.upload-area:hover {
+  border-color: var(--accent-green);
+  background: #eef8ee;
+}
+
+.upload-area.dragover {
+  border-color: var(--primary-green);
+  background: #e0f0e0;
+  border-style: solid;
+}
+
+.upload-area-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  background: rgba(45, 90, 39, 0.08);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-area-icon i {
+  font-size: 1.75rem;
+  color: var(--secondary-green);
+}
+
+.upload-area-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2d3a2d;
+  margin: 0 0 0.35rem 0;
+}
+
+.upload-area-hint {
+  font-size: 0.85rem;
+  color: #7a8a7a;
+  margin: 0 0 1.25rem 0;
+}
+
+.upload-area-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.upload-btn {
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.upload-btn-primary {
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  color: white;
+}
+
+.upload-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(45, 90, 39, 0.35);
+}
+
+.upload-btn-secondary {
+  background: white;
+  color: var(--primary-green);
+  border: 1.5px solid var(--accent-green);
+}
+
+.upload-btn-secondary:hover:not(:disabled) {
+  background: var(--light-green);
+  border-color: var(--secondary-green);
+}
+
+.upload-btn-outline {
+  background: transparent;
+  color: #6b7a6b;
+  border: 1.5px solid #c5d0c5;
+}
+
+.upload-btn-outline:hover:not(:disabled) {
+  background: #f5f5f5;
+  color: var(--primary-green);
+  border-color: var(--accent-green);
+}
+
+.upload-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.upload-btn-lg {
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+}
+
+/* Upload Preview */
+.upload-preview-section {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.upload-preview-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+.upload-preview-image {
+  max-width: 220px;
+  max-height: 220px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  object-fit: contain;
+}
+
+.upload-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.4rem 1rem;
+  background: rgba(40, 167, 69, 0.12);
+  color: var(--success-green);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.upload-preview-badge i {
+  font-size: 0.95rem;
+}
+
+/* Upload Actions */
+.upload-actions {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e8efe8;
+  text-align: center;
+}
+
+.upload-actions-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.upload-actions-hint {
+  font-size: 0.9rem;
+  color: #8a9a8a;
+  margin: 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+  border: none;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(45, 90, 39, 0.4);
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+}
+
+.result-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  border: none;
+  margin-top: 1rem;
+}
+
+.disease-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.disease-healthy {
+  background: linear-gradient(135deg, var(--success-green), #20c997);
+  color: white;
+}
+
+.disease-infected {
+  background: linear-gradient(135deg, var(--danger-red), #e74c3c);
+  color: white;
+}
+
+.disease-moderate {
+  background: linear-gradient(135deg, var(--warning-orange), #fd7e14);
+  color: white;
+}
+
+.confidence-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #e9ecef;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.confidence-high { background: linear-gradient(90deg, var(--success-green), #20c997); }
+.confidence-medium { background: linear-gradient(90deg, var(--warning-orange), #fd7e14); }
+.confidence-low { background: linear-gradient(90deg, var(--danger-red), #e74c3c); }
+
+.pesticide-card {
+  background: #f8f9fa;
+  border-left: 4px solid var(--accent-green);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.5rem 0;
+}
+
+.safety-badge {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.safety-very-safe { background: #d4edda; color: #155724; }
+.safety-safe { background: #d1ecf1; color: #0c5460; }
+.safety-moderate { background: #fff3cd; color: #856404; }
+.safety-caution { background: #f8d7da; color: #721c24; }
+.safety-dangerous { background: #f5c6cb; color: #721c24; }
+
+.organic-badge {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--primary-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.image-preview {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin: 1rem 0;
+}
+
+.feature-icon {
+  font-size: 2rem;
+  color: var(--accent-green);
+  margin-bottom: 1rem;
+}
+
+.stats-card {
+  background: linear-gradient(135deg, var(--light-green), #f0f8f0);
+  border: 1px solid var(--accent-green);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Prediction page header - responsive */
+@media (max-width: 991px) {
+  .header-cards {
+    justify-content: center;
+  }
+
+  .header-info-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .header-cards {
+    flex-direction: column;
+  }
+
+  .header-info-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Admin Dashboard prediction row */
+.admin-prediction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-prediction-row:last-child {
+  border-bottom: none;
+}
+
+/* Camera Modal Styles */
+.camera-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 1rem;
+}
+
+.camera-modal-content {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  max-width: 90vw;
+  max-height: 90vh;
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.camera-modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+  color: white;
+}
+
+.camera-modal-header h5 {
+  color: white;
+  margin: 0;
+}
+
+.camera-modal-header .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.camera-modal-header .btn-close:hover {
+  opacity: 1;
+}
+
+.camera-modal-body {
+  padding: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-video {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 400px;
+  border-radius: 0;
+  background: #000;
+  transform: scaleX(-1); /* Mirror the video for better UX */
+  object-fit: contain;
+  display: block;
+}
+
+.camera-modal-footer {
+  padding: 1.5rem;
+  border-top: 1px solid #dee2e6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  background: #f8f9fa;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .camera-modal-content {
+    max-width: 95vw;
+    max-height: 95vh;
+  }
+  
+  .camera-modal-body {
+    min-height: 300px;
+  }
+  
+  .camera-modal-footer {
+    flex-direction: column;
+  }
+  
+  .camera-modal-footer .btn {
+    width: 100%;
+  }
+}
+
+/* ===== Feedback Form Styles ===== */
+.feedback-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(111, 66, 193, 0.08);
+  border: 1px solid rgba(111, 66, 193, 0.15);
+  overflow: hidden;
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.1rem 1.4rem;
+  background: linear-gradient(135deg, #6f42c1 0%, #8e5cf7 100%);
+  color: white;
+}
+
+.feedback-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.feedback-title {
+  margin: 0 0 0.1rem 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+}
+
+.feedback-subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  color: rgba(255,255,255,0.9);
+}
+
+.feedback-body {
+  padding: 1.25rem 1.4rem;
+}
+
+.feedback-question {
+  margin-bottom: 1.1rem;
+}
+
+.feedback-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #3a3a4a;
+  margin-bottom: 0.5rem;
+}
+
+/* Yes/No buttons */
+.feedback-btn-group {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.feedback-choice-btn {
+  padding: 0.45rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 2px solid #dee2e6;
+  background: white;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feedback-choice-btn:hover {
+  border-color: #6f42c1;
+  color: #6f42c1;
+}
+
+.feedback-choice-btn.active-yes {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border-color: #28a745;
+  color: white;
+}
+
+.feedback-choice-btn.active-no {
+  background: linear-gradient(135deg, #dc3545, #e74c3c);
+  border-color: #dc3545;
+  color: white;
+}
+
+/* Correct disease dropdown */
+.feedback-select {
+  width: 100%;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #3a3a4a;
+  background: white;
+  transition: border-color 0.2s;
+  appearance: auto;
+}
+
+.feedback-select:focus {
+  border-color: #6f42c1;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.15);
+}
+
+/* Star rating */
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  padding: 0.1rem 0.25rem;
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #dee2e6;
+  transition: color 0.15s, transform 0.15s;
+  line-height: 1;
+}
+
+.star-btn:hover,
+.star-btn.star-active {
+  color: #ffc107;
+  transform: scale(1.15);
+}
+
+.star-label {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffc107;
+}
+
+/* Textarea */
+.feedback-textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: #3a3a4a;
+  resize: vertical;
+  transition: border-color 0.2s;
+  font-family: inherit;
+}
+
+.feedback-textarea:focus {
+  border-color: #6f42c1;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.15);
+}
+
+/* Error message */
+.feedback-error {
+  padding: 0.6rem 0.9rem;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+/* Submit row */
+.feedback-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.feedback-submit-btn {
+  background: linear-gradient(135deg, #6f42c1 0%, #8e5cf7 100%);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.feedback-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(111, 66, 193, 0.4);
+}
+
+.feedback-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Success state */
+.feedback-success {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.feedback-success-icon {
+  font-size: 3rem;
+  color: #28a745;
+  margin-bottom: 0.75rem;
+}
+
+.feedback-success-title {
+  font-weight: 700;
+  color: #2d5a27;
+  margin-bottom: 0.35rem;
+}
+
+.feedback-success-msg {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.weather-wind {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+}
